@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Fortune Teller</title>
+</head>
+<body>
+<h2>Ask the Fortune Teller</h2>
+<script>
+    // Fortune responses
+    const fortunes = [
+        "Yes, without a doubt.",
+        "No, and don’t ask again.",
+        "It is uncertain — the crystal ball is foggy.",
+        "Absolutely!",
+        "Only if you truly believe.",
+        "The stars say no… for now.",
+        "Maybe, but tread carefully.",
+        "Yes, but it will cost you."
+    ];
+
+    let keepGoing = true;
+
+    while (keepGoing) {
+        let question = prompt("Ask your yes/no question to the Fortune Teller:");
+        
+        if (question === null || question.trim() === "") {
+            alert("You must ask something!");
+        } else {
+            // Pick random fortune
+            let randomIndex = Math.floor(Math.random() * fortunes.length);
+            let answer = fortunes[randomIndex];
+            
+            // Output the answer
+            alert(`You asked: "${question}"\nThe Fortune Teller says: ${answer}`);
+        }
+
+        // Ask if they want to continue
+        let again = prompt("Would you like to ask another question? (yes/no)").toLowerCase().trim();
+        if (again !== "yes") {
+            keepGoing = false;
+            alert("The Fortune Teller disappears into the mist...");
+        }
+    }
+</script>
+</body>
+</html>
